@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>말투탐정</title>
+    <meta
+      name="description"
+      content="상대방 카톡 말투를 넣으면 숨은 뜻, 대화 온도, 위험도, 답장 추천을 알려주는 쓸데없는 분석기."
+    />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="phone-app" aria-label="말투탐정 앱">
+        <header class="app-topbar">
+          <button class="icon-button" type="button" aria-label="메뉴">≡</button>
+          <div>
+            <span>말투탐정</span>
+            <strong>대화 온도 감식소</strong>
+          </div>
+          <button class="icon-button alert-dot" type="button" aria-label="알림">!</button>
+        </header>
+
+        <section class="hero-card">
+          <div class="hero-copy">
+            <p>오늘의 수사</p>
+            <h1>이 말투,<br />그냥 넘기기엔 수상함.</h1>
+          </div>
+          <div class="floating-verdict">
+            <span>LIVE</span>
+            <strong>72%</strong>
+          </div>
+        </section>
+
+        <div class="app-tabs" aria-label="분석 모드">
+          <button type="button" class="is-active">말투 분석</button>
+          <button type="button">릴스 카드</button>
+          <button type="button">댓글 떡밥</button>
+        </div>
+
+        <form class="analyze-form" id="analyzeForm">
+          <section class="chat-panel">
+            <div class="chat-row incoming">
+              <span>상대</span>
+              <p>아 그래?</p>
+            </div>
+            <label class="field-label" for="messageInput">상대가 보낸 말</label>
+            <div class="message-box">
+              <textarea
+                id="messageInput"
+                name="message"
+                maxlength="80"
+                placeholder="예: 아 그래?"
+                required
+              >아 그래?</textarea>
+              <div class="field-meta">
+                <span>짧을수록 더 얄밉게 잡힙니다</span>
+                <strong id="charCount">5/80</strong>
+              </div>
+            </div>
+          </section>
+
+          <fieldset class="relation-field">
+            <legend>관계 선택</legend>
+            <div class="relation-grid" id="relationGrid">
+              <label>
+                <input type="radio" name="relationship" value="friend" />
+                <span>친구</span>
+              </label>
+              <label>
+                <input type="radio" name="relationship" value="crush" checked />
+                <span>썸</span>
+              </label>
+              <label>
+                <input type="radio" name="relationship" value="ex" />
+                <span>전애인</span>
+              </label>
+              <label>
+                <input type="radio" name="relationship" value="work" />
+                <span>직장</span>
+              </label>
+              <label>
+                <input type="radio" name="relationship" value="family" />
+                <span>가족</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <section class="quick-card">
+            <div class="quick-heading">
+              <span>바로 넣기</span>
+              <button type="button" id="randomButton">랜덤 사건</button>
+            </div>
+            <div class="quick-row" aria-label="빠른 예시">
+              <button type="button" data-example="아 그래?" data-relation="crush">아 그래?</button>
+              <button type="button" data-example="ㅇㅇ" data-relation="crush">ㅇㅇ</button>
+              <button type="button" data-example="ㅋㅋ" data-relation="crush">ㅋㅋ</button>
+              <button type="button" data-example="잘자" data-relation="ex">잘자</button>
+              <button type="button" data-example="편한대로 해" data-relation="work">편한대로 해</button>
+            </div>
+          </section>
+
+          <button class="primary-button" type="submit">말투 분석하기</button>
+        </form>
+
+        <section class="result-stage" id="resultStage" aria-live="polite">
+          <div class="result-header">
+            <div>
+              <span>분석 결과</span>
+              <strong id="detailMessage">“아 그래?”</strong>
+            </div>
+            <button class="ghost-button" type="button" id="resetButton">다시</button>
+          </div>
+
+          <div class="metric-strip">
+            <div>
+              <span>대화 온도</span>
+              <strong id="cardTemp">-3℃</strong>
+            </div>
+            <div>
+              <span>위험도</span>
+              <strong id="cardRisk">72%</strong>
+            </div>
+            <div>
+              <span>관계</span>
+              <strong id="detailRelation">썸</strong>
+            </div>
+          </div>
+
+          <div class="risk-meter" aria-label="위험도 막대">
+            <span id="riskMeterFill"></span>
+          </div>
+
+          <article class="share-card" id="shareCard" aria-label="저장용 결과 카드">
+            <div class="viral-hook">말투 현장 감식 결과</div>
+            <div class="card-topline">
+              <span>말투탐정</span>
+              <span id="cardRelation">썸</span>
+            </div>
+            <blockquote id="cardMessage">“아 그래?”</blockquote>
+            <div class="card-section">
+              <span>숨은 뜻</span>
+              <p id="cardHidden">관심은 있는데 대화 이어갈 체력은 없음.</p>
+            </div>
+            <div class="verdict-box">
+              <span>최종 판정</span>
+              <strong id="cardVerdict">썸이 아니라 ASMR 대화입니다.</strong>
+            </div>
+          </article>
+
+          <div class="reply-card">
+            <span>답장 추천</span>
+            <strong id="detailReply">“뭐야 왜 이렇게 영혼 없어ㅋㅋ”</strong>
+          </div>
+
+          <div class="action-row">
+            <button class="primary-button" type="button" id="saveButton">결과 이미지 저장</button>
+            <button class="secondary-button" type="button" id="copyButton">답장 복사</button>
+          </div>
+
+          <div class="promo-actions">
+            <button type="button" id="captionButton">캡션 복사</button>
+            <button type="button" id="scriptButton">15초 대본</button>
+          </div>
+
+          <aside class="comment-bait" aria-label="댓글 유도 문구">
+            <span>다음 콘텐츠</span>
+            <p id="commentBait">다음에 넣어볼 문장 댓글로 추천해줘.</p>
+          </aside>
+        </section>
+
+        <section class="viral-board" aria-label="홍보용 예시">
+          <button type="button" data-example="아 그래?" data-relation="crush">
+            <span>인기</span>
+            <strong>“아 그래?” + 썸</strong>
+          </button>
+          <button type="button" data-example="ㅇㅇ" data-relation="ex">
+            <span>논쟁</span>
+            <strong>“ㅇㅇ” + 전애인</strong>
+          </button>
+          <button type="button" data-example="생각해볼게" data-relation="work">
+            <span>공감</span>
+            <strong>“생각해볼게” + 직장</strong>
+          </button>
+        </section>
+
+        <nav class="bottom-nav" aria-label="앱 내비게이션">
+          <button type="button" class="is-active"><span>⌂</span>홈</button>
+          <button type="button"><span>◇</span>분석</button>
+          <button type="button"><span>⇩</span>저장</button>
+          <button type="button"><span>#</span>공유</button>
+        </nav>
+      </section>
+    </main>
+
+    <canvas id="exportCanvas" width="1080" height="1920" hidden></canvas>
+    <script src="./src/rules.js"></script>
+    <script src="./src/app.js"></script>
+  </body>
+</html>
